@@ -24,7 +24,8 @@ page is a start page for the whole lab with every web app it finds.
   the first visitor creates it.
 - Data (database and `secret.key`) lives in Runtipi's app data directory,
   mounted at `/var/lib/rackward`. Back up both files together.
-- The container runs on Runtipi's internal bridge network. The web UI is
+- The container runs on Runtipi's internal bridge network. Rackward listens on
+  internal port `8081` (port `8080` is used by Runtipi), and the web UI is
   reachable through the host port assigned by Runtipi (default `8150`).
 - Syslog is exposed on TCP/UDP port `5514`. Remove those mappings from the app
   definition if you do not need syslog.

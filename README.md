@@ -18,6 +18,8 @@ Then press **Update App Stores**.
 |---|---:|---|
 | `rackward` | 8150 | Self-hosted homelab discovery: live network map, racks, change tracking, service checks, health, backups and alerts. |
 
+Rackward listens on internal port **8081** (8080 is occupied by Runtipi); the host port exposed by Runtipi is **8150**.
+
 ## Automatic updates
 
 A GitHub Actions workflow (`.github/workflows/update-rackward.yml`) runs every

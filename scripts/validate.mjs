@@ -74,8 +74,11 @@ if (!fs.existsSync(appsDir)) {
 
     check(config.id === app, `${app}: config.json id must match folder name`);
     check(
-      Number.isInteger(config.port) && config.port >= 1024 && config.port <= 65535,
-      `${app}: port must be an integer between 1024 and 65535`,
+      Number.isInteger(config.port) &&
+        config.port >= 1024 &&
+        config.port <= 65535 &&
+        ![8080, 8443, 3000].includes(config.port),
+      `${app}: port must be between 1024 and 65535 and not conflict with Runtipi (8080/8443/3000)`,
     );
     check(
       Number.isInteger(config.tipi_version) && config.tipi_version >= 1,
@@ -99,9 +102,11 @@ if (!fs.existsSync(appsDir)) {
         /is_main:\s*true\b/.test(compose),
         `${app}: docker-compose.yml must mark the main service`,
       );
+      const internalPort =
+        compose.match(/internal_port:\s*['"]?(\d+)['"]?/)?.[1] ?? null;
       check(
-        /internal_port:\s*['"]?8080['"]?/.test(compose),
-        `${app}: main service must use internal_port 8080`,
+        internalPort !== null && internalPort !== "8080",
+        `${app}: main service internal_port must be set and must not be 8080`,
       );
       check(
         compose.includes("${APP_DATA_DIR}:/var/lib/rackward"),
@@ -109,6 +114,14 @@ if (!fs.existsSync(appsDir)) {
       );
 
       if (app === "rackward") {
+        check(
+          internalPort === "8081",
+          `${app}: main service must use internal_port 8081`,
+        );
+        check(
+          compose.includes("RACKWARD_SERVER_LISTEN=:8081"),
+          `${app}: Rackward must listen on :8081 (8080 is used by Runtipi)`,
+        );
         check(
           compose.includes(`ghcr.io/bestbow35/rackward:${config.version}`),
           `${app}: image tag in docker-compose.yml must match config.json version`,
