@@ -1,6 +1,6 @@
 services:
   rackward:
-    image: ghcr.io/bestbow35/rackward:v1.37.0
+    image: ghcr.io/bestbow35/rackward:v1.39.0
     environment:
       - RACKWARD_SERVER_LISTEN=:20473
     volumes:
