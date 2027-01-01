@@ -115,12 +115,12 @@ if (!fs.existsSync(appsDir)) {
 
       if (app === "rackward") {
         check(
-          internalPort === "8081",
-          `${app}: main service must use internal_port 8081`,
+          internalPort === "18473",
+          `${app}: main service must use internal_port 18473`,
         );
         check(
-          compose.includes("RACKWARD_SERVER_LISTEN=:8081"),
-          `${app}: Rackward must listen on :8081 (8080 is used by Runtipi)`,
+          compose.includes("RACKWARD_SERVER_LISTEN=:18473"),
+          `${app}: Rackward must listen on :18473`,
         );
         check(
           compose.includes(`ghcr.io/bestbow35/rackward:${config.version}`),
