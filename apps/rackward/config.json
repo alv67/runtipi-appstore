@@ -4,7 +4,7 @@
   "available": true,
   "short_desc": "Self-hosted homelab discovery: network map, racks, monitoring and alerts.",
   "author": "Bestbow35",
-  "port": 8150,
+  "port": 20473,
   "categories": [
     "network",
     "monitoring"

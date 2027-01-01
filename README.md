@@ -16,9 +16,11 @@ Then press **Update App Stores**.
 
 | App | Port | Description |
 |---|---:|---|
-| `rackward` | 8150 | Self-hosted homelab discovery: live network map, racks, change tracking, service checks, health, backups and alerts. |
+| `rackward` | 20473 | Self-hosted homelab discovery: live network map, racks, change tracking, service checks, health, backups and alerts. |
 
-Rackward listens on internal port **18473** (8080 is occupied by Runtipi); the host port exposed by Runtipi is **8150**.
+Rackward listens on internal port **20473** (8080 is occupied by Runtipi); the host port exposed by Runtipi is **20473**.
+
+Port range: the official Runtipi store mainly uses **8000–8999** (plus scattered ports elsewhere), so this store reserves the **20000–20999** range. Currently `20473` is used by Rackward.
 
 ## Automatic updates
 

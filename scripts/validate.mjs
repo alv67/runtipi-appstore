@@ -75,10 +75,9 @@ if (!fs.existsSync(appsDir)) {
     check(config.id === app, `${app}: config.json id must match folder name`);
     check(
       Number.isInteger(config.port) &&
-        config.port >= 1024 &&
-        config.port <= 65535 &&
-        ![8080, 8443, 3000].includes(config.port),
-      `${app}: port must be between 1024 and 65535 and not conflict with Runtipi (8080/8443/3000)`,
+        config.port >= 20000 &&
+        config.port <= 20999,
+      `${app}: host port must be in the store range 20000-20999`,
     );
     check(
       Number.isInteger(config.tipi_version) && config.tipi_version >= 1,
@@ -115,12 +114,12 @@ if (!fs.existsSync(appsDir)) {
 
       if (app === "rackward") {
         check(
-          internalPort === "18473",
-          `${app}: main service must use internal_port 18473`,
+          internalPort === "20473",
+          `${app}: main service must use internal_port 20473`,
         );
         check(
-          compose.includes("RACKWARD_SERVER_LISTEN=:18473"),
-          `${app}: Rackward must listen on :18473`,
+          compose.includes("RACKWARD_SERVER_LISTEN=:20473"),
+          `${app}: Rackward must listen on :20473`,
         );
         check(
           compose.includes(`ghcr.io/bestbow35/rackward:${config.version}`),

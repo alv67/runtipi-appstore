@@ -2,7 +2,7 @@ services:
   rackward:
     image: ghcr.io/bestbow35/rackward:v1.37.0
     environment:
-      - RACKWARD_SERVER_LISTEN=:18473
+      - RACKWARD_SERVER_LISTEN=:20473
     volumes:
       - ${APP_DATA_DIR}:/var/lib/rackward
     ports:
@@ -10,7 +10,7 @@ services:
       - "5514:5514/udp"
     x-runtipi:
       is_main: true
-      internal_port: 18473
+      internal_port: 20473
 
 x-runtipi:
   schema_version: 2
