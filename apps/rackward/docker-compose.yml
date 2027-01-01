@@ -1,0 +1,14 @@
+services:
+  rackward:
+    image: ghcr.io/bestbow35/rackward:v1.37.0
+    volumes:
+      - ${APP_DATA_DIR}:/var/lib/rackward
+    ports:
+      - "5514:5514/tcp"
+      - "5514:5514/udp"
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+x-runtipi:
+  schema_version: 2

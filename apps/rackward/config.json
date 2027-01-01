@@ -1,0 +1,26 @@
+{
+  "name": "Rackward",
+  "id": "rackward",
+  "available": true,
+  "short_desc": "Self-hosted homelab discovery: network map, racks, monitoring and alerts.",
+  "author": "Bestbow35",
+  "port": 8150,
+  "categories": [
+    "network",
+    "monitoring"
+  ],
+  "description": "Keeps watch over your rack, and charts every port in it. Self-hosted homelab discovery with a live network map down to the switch port, racks, change tracking, service checks, health, backups and alerts. One self-contained binary with its web UI built in.",
+  "tipi_version": 1,
+  "version": "v1.37.0",
+  "source": "https://github.com/Bestbow35/rackward",
+  "website": "https://github.com/Bestbow35/rackward",
+  "exposable": true,
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
+  "created_at": 1798764244259,
+  "updated_at": 1798764244259,
+  "dynamic_config": true,
+  "form_fields": []
+}
