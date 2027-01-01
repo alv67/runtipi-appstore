@@ -83,6 +83,29 @@ if (!fs.existsSync(appsDir)) {
       Number.isInteger(config.tipi_version) && config.tipi_version >= 1,
       `${app}: tipi_version must be a positive integer`,
     );
+    const allowedCategories = [
+      "ai",
+      "automation",
+      "books",
+      "data",
+      "development",
+      "featured",
+      "finance",
+      "gaming",
+      "media",
+      "music",
+      "network",
+      "photography",
+      "security",
+      "social",
+      "utilities",
+    ];
+    check(
+      Array.isArray(config.categories) &&
+        config.categories.length > 0 &&
+        config.categories.every((category) => allowedCategories.includes(category)),
+      `${app}: categories must be non-empty and only use allowed Runtipi categories`,
+    );
     check(
       Array.isArray(config.supported_architectures) &&
         config.supported_architectures.includes("arm64") &&
